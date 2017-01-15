@@ -86,13 +86,22 @@ if it is empty or a duplicate."
     (set history-var history)))
 
 ;;;###autoload
-(defun string-match-p (regexp string &optional start buffer)
+(defun-when-void string-match-p (regexp string &optional start buffer)
   "\
 Same as `string-match' except this function does not change the match data."
   (let* ((md (match-data))
 	 (res (string-match regexp string start buffer)))
     (store-match-data md)
     res))
+
+;;;###autoload
+(defun-when-void looking-at-p (regexp &optional buffer)
+  "\
+Same as `looking-at' except this function does not change the match data."
+  (let ((match-data (match-data)))
+    ;; No need for an unwind-protect or anything of that sort, the match data
+    ;; is preserved on error.
+    (prog1 (looking-at regexp buffer) (store-match-data match-data))))
 
 ;;;###autoload
 (defun number-sequence (from &optional to inc)

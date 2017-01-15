@@ -1,3 +1,12 @@
+2017-01-15  Aidan Kehoe  <kehoea@parhasard.net>
+
+	* subr-more.el:
+	* subr-more.el (string-match-p):
+	Implement this with defun-when-void, now we have a native
+	implementation in 21.5 which this shouldn't override.
+	* subr-more.el (looking-at-p): New.
+	Implemented here for symmetry with #'string-match-p.
+
 2015-05-17  Norbert Koch  <viteno@xemacs.org>
 
 	* Makefile (VERSION): XEmacs package 2.45 released.
