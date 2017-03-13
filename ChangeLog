@@ -275,7 +275,7 @@
 	* comint.el (comint-word):
 	Preserve match buffer information in this function, avoiding
 	problems in #'comint-match-partial-file-name described in
-	http://mid.gmane.org/4C728493.70107@gmail.com . Thank you for the
+	http://mid.xemacs.org/4C728493.70107@gmail.com . Thank you for the
 	bug report, Raymond Toy!
 
 2010-07-22  Norbert Koch  <viteno@xemacs.org>
