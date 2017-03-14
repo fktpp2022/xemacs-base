@@ -329,14 +329,16 @@ so we can use character sets rather than grouping parenthesis."
     (map-char-table
      (lambda (c v)
        (when v
-	 (if (= (1- c) end) (setq end c)
-	   (if (> end (+ start 2))
-	       (setq charset (format "%s%c-%c" charset start end))
-	     (while (>= end start)
-	       (setq charset (format "%s%c" charset start))
-	       (incf start)))
-	   (setq start c end c)))
-      nil) ;; XEmacs; don't end the loop with the first char 
+         (if (consp c)
+             (setq charset (format "%s%c-%c" charset (car c) (cdr c)))
+           (if (eql (1- c) end) (setq end c)
+             (if (> end (+ start 2))
+                 (setq charset (format "%s%c-%c" charset start end))
+               (while (>= end start)
+                 (setq charset (format "%s%c" charset start))
+                 (incf start)))
+             (setq start c end c))))
+       nil) ;; XEmacs; don't end the loop with the first char 
      charmap)
     (when (>= end start)
       (if (> end (+ start 2))
