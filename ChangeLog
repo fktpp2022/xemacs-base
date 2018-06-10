@@ -1,3 +1,7 @@
+2018-06-10  Aidan Kehoe  <kehoea@parhasard.net>
+
+	* Makefile (VERSION): XEmacs package 2.46 released.
+
 2017-03-14  Aidan Kehoe  <kehoea@parhasard.net>
 
 	* regexp-opt.el (regexp-opt-charset):
