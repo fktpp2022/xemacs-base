@@ -1,3 +1,9 @@
+2019-03-27  Aidan Kehoe  <kehoea@parhasard.net>
+
+	* comint.el (comint-dynamic-complete-as-username):
+	Update this to reflect pending changes removing
+	#'user-name-completion-1. 
+
 2018-06-10  Aidan Kehoe  <kehoea@parhasard.net>
 
 	* Makefile (VERSION): XEmacs package 2.46 released.
