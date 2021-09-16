@@ -1,3 +1,10 @@
+2021-09-16  Aidan Kehoe  <kehoea@parhasard.net>
+
+	* simple-more.el (move-beginning-of-line):
+	* simple-more.el (move-end-of-line):
+	Don't use the NOERROR argument to #'line-move, it's not available
+	on 21.4. Thank you nbhauke in the channel!
+
 2021-02-25  Aidan Kehoe  <kehoea@parhasard.net>
 
 	* Makefile (VERSION): XEmacs package 2.47 released.
