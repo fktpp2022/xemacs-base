@@ -40,7 +40,7 @@ To ignore intangibility, bind `inhibit-point-motion-hooks' to t."
 
     ;; Move by lines, if ARG is not 1 (the default).
     (if (/= arg 1)
-	(condition-case nil (line-move (1- arg)) (editing-error))
+	(condition-case nil (line-move (1- arg)) (editing-error)))
 
     ;; Move to beginning-of-line, ignoring fields and invisible text.
     (skip-chars-backward "^\n")

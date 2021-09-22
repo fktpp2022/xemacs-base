@@ -1,3 +1,9 @@
+2021-09-22  Aidan Kehoe  <kehoea@parhasard.net>
+
+	* simple-more.el (move-beginning-of-line):
+	Correct a parenthesis error in this function, only flushed out
+	with generation of auto-autoloads. Thank you Mats Lidell!
+
 2021-09-16  Aidan Kehoe  <kehoea@parhasard.net>
 
 	* simple-more.el (move-beginning-of-line):
