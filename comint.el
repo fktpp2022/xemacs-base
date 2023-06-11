@@ -137,6 +137,7 @@
 ;;  comint-completion-addsuffix		boolean/cons	For file name
 ;;  comint-completion-autolist		boolean		completion behavior
 ;;  comint-completion-recexact		boolean		...
+;;  comint-environment			list		Envars
 
 (defvar comint-prompt-regexp "^"
   "Regexp to recognise prompts in the inferior process.
@@ -165,6 +166,14 @@ Defaults to the empty list.
 For shells, a good value is (?\\| ?& ?< ?> ?\\( ?\\) ?;).
 
 This is a good thing to set in mode hooks.")
+
+(defcustom comint-environment nil
+  "*List of additional environment variables for subprocesses to inherit.
+Each element should be a string of the form ENVVARNAME=VALUE.  An
+element for ENVVARNAME here will be respected over an element for
+ENVARNAME in `process-environment'."
+  :type '(repeat string)
+  :group 'comint)
 
 (defcustom comint-input-autoexpand nil
   "*If non-nil, expand input command history references on completion.
@@ -716,6 +725,7 @@ buffer.  The hook `comint-exec-hook' is run after each exec."
 (defun comint-exec-1 (name buffer command switches)
   (let ((process-environment
 	 (nconc
+	  (copy-list comint-environment)
 	  ;; If using termcap, we specify `emacs' as the terminal type
 	  ;; because that lets us specify a width.
 	  ;; If using terminfo, we specify `dumb' because that is

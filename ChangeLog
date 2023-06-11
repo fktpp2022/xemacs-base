@@ -1,3 +1,9 @@
+2023-06-11  Richard Hopkins  <xemacs@unbit.co.uk>
+
+	* comint.el (comint-environment): Add defcustom to allow
+	specifying envars.
+	* comint.el (comint-exec-1): Use new `comint-environment'.
+
 2021-09-22  Aidan Kehoe  <kehoea@parhasard.net>
 
 	* simple-more.el (move-beginning-of-line):
