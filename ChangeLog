@@ -1,3 +1,10 @@
+2023-06-14  Richard Hopkins  <xemacs@unbit.co.uk>
+
+	Sync `comint-pager' from FSF.
+
+	* comint.el (comint-pager): Add defcustom to set PAGER.
+	* comint.el (comint-exec-1): Use `comint-pager'.
+
 2023-06-11  Richard Hopkins  <xemacs@unbit.co.uk>
 
 	* comint.el (comint-environment): Add defcustom to allow
