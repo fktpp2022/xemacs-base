@@ -1,3 +1,9 @@
+2023-08-04  Richard Hopkins  <xemacs@unbit.co.uk>
+
+	* comint.el (comint-clear-buffer): Sync from FSF.
+	* comint.el (comint-mode-map): Bind C-c M-o to
+	#'comint-clear-buffer; sync from FSF.
+
 2023-06-14  Richard Hopkins  <xemacs@unbit.co.uk>
 
 	Sync `comint-pager' from FSF.
