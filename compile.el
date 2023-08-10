@@ -107,6 +107,14 @@ describing how the process finished."
   :type 'function
   :group 'compilation)
 
+;;;###autoload
+(defcustom compilation-finish-functions nil
+  "*Functions to call when a compilation process finishes.
+It is called with two arguments: the compilation buffer, and a string
+describing how the process finished."
+  :type 'function
+  :group 'compilation)
+
 (defvar compilation-last-buffer nil
   "The most recent compilation buffer.
 A buffer becomes most recent when its compilation is started
@@ -1279,8 +1287,10 @@ See `compilation-mode'.
     (force-mode-line-update)
     (if (and opoint (< opoint omax))
 	(goto-char opoint))
-    (if compilation-finish-function
-	(funcall compilation-finish-function (current-buffer) msg))))
+    (let ((comp-buf (current-buffer)))
+      (if compilation-finish-function
+          (funcall compilation-finish-function comp-buf msg))
+      (run-hook-with-args 'compilation-finish-functions comp-buf msg))))
 
 ;; Called when compilation process changes state.
 (defun compilation-sentinel (proc msg)
@@ -1344,8 +1354,9 @@ See `compilation-mode'.
 		      (redraw-modeline))
 		    (if (and opoint (< opoint omax))
 			(goto-char opoint))
-		    (if compilation-finish-function
-			(funcall compilation-finish-function buffer msg)))
+                    (if compilation-finish-function
+                        (funcall compilation-finish-function buffer msg))
+                    (run-hook-with-args 'compilation-finish-functions buffer msg))
 		(set-buffer obuf))))
 	  (setq compilation-in-progress (delq proc compilation-in-progress))
 	  ))))

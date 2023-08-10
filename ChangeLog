@@ -1,3 +1,15 @@
+2023-08-10  Richard Hopkins  <xemacs@unbit.co.uk>
+
+	* compile.el (compilation-finish-functions): New and compatible
+	with FSF.  This is like `compilation-finish-function' but allows
+	many subscriptions.
+
+	NOTE: FSF removed `compilation-finish-function' in 27.1.
+
+	* compile.el (compilation-handle-exit):
+	(compilation-sentinel): Run `compilation-finish-functions' hook
+	after `compilation-finish-function'.
+
 2023-08-04  Richard Hopkins  <xemacs@unbit.co.uk>
 
 	* comint.el (comint-clear-buffer): Sync from FSF.
