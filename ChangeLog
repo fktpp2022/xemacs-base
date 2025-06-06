@@ -1,3 +1,18 @@
+2025-06-05  Alan Mackenzie  <acm@muc.de>
+
+	Purge XEmacs of the PACKAGE_SUPPRESS mechanism.
+
+	* easy-mmode.el:
+	* regexp-opt.el:
+	Remove these redundant files from the Mercurial repository.
+
+	* bytedecl.el: Remove remark about package-suppress from the
+	comments.
+
+	* Makefile:
+	Remove the PACKAGE_SUPPRESS section.  Remove easy-mmode.elc and
+	regexpt-opt.elc from ELCS.
+
 2023-08-10  Richard Hopkins  <xemacs@unbit.co.uk>
 
 	* compile.el (compilation-finish-functions): New and compatible

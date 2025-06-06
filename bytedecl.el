@@ -43,7 +43,7 @@
 
 ;; To make these macros available in a package, simply `(require 'bytedecl)'.
 ;; This library should contain no autoloads, as these macros are dumped
-;; into 21.5.  (Eventually the `package-suppress' mechanism could be used.)
+;; into 21.5.
 
 ;;; Code:
 

@@ -25,19 +25,14 @@ PKG_TYPE = regular
 REQUIRES =
 CATEGORY = standard
 
-PACKAGE_SUPPRESS = \
-  (package-suppress 'xemacs-base \"regexp-opt\" '(fboundp 'package-suppress)) \
-  (package-suppress 'xemacs-base \"easy-mmode\" '(fboundp 'package-suppress))
-
-# local change: add bytedecl.elc
 ELCS = add-log.elc advice.elc annotations.elc assoc.elc autoload-operators.elc \
 	bytedecl.elc case-table.elc \
 	chistory.elc comint.elc comint-xemacs.elc compile.elc debug.elc \
-	easy-mmode.elc ebuff-menu.elc echistory.elc ehelp.elc edmacro.elc \
+	ebuff-menu.elc echistory.elc ehelp.elc edmacro.elc \
 	electric.elc enriched.elc env.elc facemenu.elc ffap.elc field.elc \
 	file-util.elc subr-more.elc simple-more.elc rcfiles.elc \
 	helper.elc imenu.elc iso-syntax.elc macros.elc novice.elc outline.elc \
-	passwd.elc pp.elc regexp-opt.elc regi.elc ring.elc shell.elc \
+	passwd.elc pp.elc regi.elc ring.elc shell.elc \
 	skeleton.elc sort.elc thing.elc time-stamp.elc timer-funcs.elc \
 	timezone.elc tq.elc xbm-button.elc xpm-button.elc rx.elc
 
